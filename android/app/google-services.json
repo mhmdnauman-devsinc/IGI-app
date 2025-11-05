@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "210439552485",
+    "project_id": "igi-35dee",
+    "storage_bucket": "igi-35dee.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:210439552485:android:600d5d75f2cf2cde87c30c",
+        "android_client_info": {
+          "package_name": "com.igicss"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBKgXrymT4FTdvwKzGMwfdoco7hiiWdfiA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
