@@ -33,11 +33,13 @@ const InputField = React.forwardRef(
       disabled = false,
       mask = false,
       parentContainerStyle,
+      autoCapitalize,
     },
     ref,
   ) => {
     const Input = mask ? MaskInput : TextInput;
     const [showPassword, setShowPassword] = useState(secureTextEntry);
+    const [isFocused, setIsFocused] = useState(false);
     return (
       <View style={[styles.parentContainer, parentContainerStyle]}>
         {label && (
@@ -50,7 +52,12 @@ const InputField = React.forwardRef(
             name={`${label} ${isMandatory ? '*' : ''}`}
           />
         )}
-        <View style={[styles.container, containerStyle]}>
+        <View
+          style={[
+            styles.container,
+            containerStyle,
+            isFocused && styles.focusedContainer,
+          ]}>
           <Input
             ref={ref}
             autoFocus={autoFocus}
@@ -70,10 +77,13 @@ const InputField = React.forwardRef(
             editable={!disabled}
             onSubmitEditing={onSubmitEditing}
             onChangeText={onChangeText}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
             secureTextEntry={showPassword}
             returnKeyType={returnKeyType}
             mask={mask}
             textAlignVertical={multiline ? 'top' : 'auto'}
+            autoCapitalize={autoCapitalize}
           />
           {secureTextEntry && (
             <TouchableOpacity
@@ -105,6 +115,9 @@ const styles = StyleSheet.create({
     borderRadius: vw * 2,
     paddingHorizontal: vw * 2,
     borderColor: COLORS.inputBorder,
+  },
+  focusedContainer: {
+    borderColor: COLORS.pinkButton,
   },
   label: {
     fontSize: vh * 1.55,

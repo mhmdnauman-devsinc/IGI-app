@@ -1,9 +1,23 @@
 export const base_url = 'https://customerportal.igilife.com.pk/backend/api/';
 // export const base_url = 'http://10.40.64.98:8082/api/';
 // export const pages_base_url = 'http://10.40.64.98:8082/';
+
+export const general_backend_base_url = 'http://localhost:5159/api';
+
 export const pages_base_url =
   'https://customerportal.igilife.com.pk/CustomerPortal/';
 // export const base_url = 'http://customerportal.igilife.com.pk/api/';
+
+export const generalAuthEndpoints = {
+  login: '/Auth/login',
+  signup: '/Auth/sign-up',
+  verifyOtp: '/Auth/verify-otp',
+  resendOtp: '/Auth/resend-otp',
+  forgotPassword: '/Auth/forget-password',
+  createPassword: '/Auth/create-password',
+  resetPassword: '/Auth/reset-password',
+  getUserProfile: '/Auth/GetUserDetailsByJwt',
+};
 
 export const endpoints = {
   auth: {

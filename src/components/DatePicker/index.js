@@ -61,7 +61,7 @@ const DatePicker = ({
         </View>
       </TouchableOpacity>
       <DateTimePickerModal
-        maximumDate={new Date()}
+        minimumDate={new Date()}
         onCancel={() => setShowModal(false)}
         mode={mode ? mode : 'date'}
         isVisible={showModal}

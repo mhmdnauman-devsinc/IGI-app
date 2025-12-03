@@ -21,10 +21,13 @@ const useForgotPasswrodViewModel = () => {
         throw new Error('Please Enter a valid email address');
       }
       setLoading(true);
-      await post(endpoints.auth.forgotPassword, {}, false, {
+      const response = await post(endpoints.auth.forgotPassword, {}, false, {
         Email: email,
       });
-      navigation.replace('OtpVerification', {email, type: 2});
+      const token = response?.data?.token;
+      console.log('Forgot Password Response:', response);
+      console.log('Extracted Token:', token);
+      navigation.replace('OtpVerification', {email, type: 2, token});
     } catch (e) {
       Toast.error(getMessage(e));
     } finally {

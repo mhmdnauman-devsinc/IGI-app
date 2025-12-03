@@ -28,6 +28,7 @@ export const COLORS = {
   placeholderColor: '#7A848C',
   headingColor: '#444550',
   seaBlue: '#1E3CD6',
+  generalLightBlue: '#E5F4FB',
   settingsIconColor: '#3F39FF',
   grayish: '#585858',
   borderColorLight: '#F3F4F6',
@@ -46,6 +47,8 @@ export const COLORS = {
   vitalityPrimary: '#004984',
   vitalitySecondary: '#EE2560',
   lightGray: '#F3F4F6',
+  generalLightGray: '#F6F8FA',
+  lightGrayBlue: '#0166A51A',
   activeColor: '#73B258',
   triFitButton: '#F1B901',
   mobileWallet: '#FF4E4E',
@@ -67,6 +70,14 @@ export const COLORS = {
   note: '#ECF6FF',
   noteBorder: '#BDDCFF',
   bannerButton: '#443087',
+  pinkButton: '#D84983',
+  pink: '#ED2061',
+  lightSeaGreen: '#00A79D1A',
+  lightPurpleBlue: '#0D4A8A1A',
+  lightPurple: '#0D4A8A15',
+  lightGreen: '#00A79D15',
+  lightPink: '#D8498315',
+  lightBluePurple: '#0D4A8A15',
 };
 
 const vh = Dimensions.get('screen').height / 100;

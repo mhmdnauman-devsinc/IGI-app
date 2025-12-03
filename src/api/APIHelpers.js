@@ -78,7 +78,7 @@ export const handleResponse = ({response, jsonResponse}) => {
       }
     }
     case 401: {
-      EventRegister.emit('throwOut');
+      // EventRegister.emit('throwOut');
       const message = getMessage(jsonResponse);
       return Promise.reject(message);
     }
@@ -94,6 +94,8 @@ export const performNetworkRequest = async (url, configs) => {
 
   try {
     const response = await fetch(url, configs);
+    console.log('req', configs);
+    console.log('response', response);
     const jsonResponse = await response.json();
     return Promise.resolve({response, jsonResponse});
   } catch (e) {
@@ -167,6 +169,9 @@ export const getConfigs = (method, body, formData = true) => {
   if (formData == true) {
     headers['Content-Type'] = 'multipart/form-data';
     headers['redirect'] = 'follow';
+  } else if (formData === 'raw') {
+    delete headers['Content-Type'];
+    headers['redirect'] = 'follow';
   }
   const data = store?.getState();
 
@@ -184,8 +189,10 @@ export const getConfigs = (method, body, formData = true) => {
     headers: headers,
   };
   if (body) {
-    if (method == 'POST' || method == 'PUT') {
-      if (formData == true) {
+    if (method == 'POST' || method == 'PUT' || method == 'PATCH') {
+      if (formData === 'raw') {
+        configs['body'] = body;
+      } else if (formData == true) {
         configs['body'] = jsonToFormdata(body);
       } else {
         configs['body'] = JSON.stringify(body);

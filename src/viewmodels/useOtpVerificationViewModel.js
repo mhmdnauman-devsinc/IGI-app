@@ -1,11 +1,12 @@
 import {useNavigation} from '@react-navigation/native';
 import {useState} from 'react';
 import {Toast, getMessage} from '../api/APIHelpers';
-import {post} from '../api/fetchHelpers';
+import {post, postWithToken} from '../api/fetchHelpers';
 import {endpoints} from '../api/config';
 
 const useOtpVerificationViewModel = ({route}) => {
-  const {email, type} = route?.params || {};
+  const {email, type, token} = route?.params || {};
+  console.log('OTP Verification - Received token:', token);
   const navigation = useNavigation();
   const [code, setCode] = useState('');
   const [loading, setLoading] = useState(false);
@@ -15,7 +16,8 @@ const useOtpVerificationViewModel = ({route}) => {
         throw new Error('Please Enter Code');
       }
       setLoading(true);
-      const res = await post(endpoints.auth.verifyOtp, code, false);
+      console.log('Sending OTP verification with token:', token);
+      const res = await postWithToken(endpoints.auth.verifyOtp, code, false, undefined, token);
       if (res?.success) {
         navigation.replace('CreatePassword', {email});
       }

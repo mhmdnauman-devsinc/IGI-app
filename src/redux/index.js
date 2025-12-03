@@ -12,15 +12,23 @@ const authPersistConfig = {
   
 };
 
+
+
+const generalPersistConfig = {
+  key: 'general',
+  storage: AsyncStorage,
+  blacklist: ['motorInsuranceType', 'selectedProduct', 'proposalId', 'productDetails', 'formData', 'formErrors'],
+};
+
 const rootReducer = combineReducers({
   auth: persistReducer(authPersistConfig, authReducer),
-  general: generalReducer,
+  general: persistReducer(generalPersistConfig, generalReducer),
 });
 
 const rootPersistConfig = {
   key: 'root',
   storage: AsyncStorage,
-  blacklist: ['auth'],
+  blacklist: ['auth', 'general'],
 };
 
 export const persistedReducer = persistReducer(rootPersistConfig, rootReducer);

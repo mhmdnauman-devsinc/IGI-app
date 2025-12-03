@@ -2,6 +2,7 @@
 import {createStackNavigator} from '@react-navigation/stack';
 import AuthStack from './AuthStack';
 import DrawerStack from './DrawerStack';
+import GeneralTabs from './general/GeneralTabs';
 import {useDispatch, useSelector} from 'react-redux';
 import {useEffect} from 'react';
 import {get, post} from '../api/fetchHelpers';
@@ -23,24 +24,24 @@ const MainStack = () => {
   const {selectedPolicy} = useSelector(state => state.general);
   const {user, token} = useSelector(state => state.auth);
 
-  useEffect(() => {
-    if (token) {
-      loadNotification();
-    }
-    loadSettings();
-  }, [token]);
+  // useEffect(() => {
+  //   if (token) {
+  //     loadNotification();
+  //   }
+  //   loadSettings();
+  // }, [token]);
 
-  useEffect(() => {
-    if (token && selectedPolicy) {
-      loadData();
-    }
-  }, [token, selectedPolicy]);
+  // useEffect(() => {
+  //   if (token && selectedPolicy) {
+  //     loadData();
+  //   }
+  // }, [token, selectedPolicy]);
 
-  EventRegister.addEventListener('throwOut', () => {
-    dispatch(setUser(null));
-    dispatch(setNotification(0));
-    dispatch(setToken(null));
-  });
+  // EventRegister.addEventListener('throwOut', () => {
+  //   dispatch(setUser(null));
+  //   dispatch(setNotification(0));
+  //   dispatch(setToken(null));
+  // });
 
   const loadNotification = async () => {
     const _res = await post(
@@ -86,7 +87,7 @@ const MainStack = () => {
     <Stack.Navigator screenOptions={{headerShown: false}}>
       {user && token ? (
         <>
-          <Stack.Screen name="MainStack" component={DrawerStack} />
+          <Stack.Screen name="MainStack" component={GeneralTabs} />
           <Stack.Screen
             options={NavigationOptions}
             name="WebView"

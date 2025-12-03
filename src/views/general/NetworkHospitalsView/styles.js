@@ -1,0 +1,205 @@
+import {StyleSheet} from 'react-native';
+import {vw, vh, COLORS} from '../../../utils';
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F8F9FA',
+  },
+  header: {
+    paddingTop: vh * 6,
+    paddingBottom: vh * 2,
+    paddingHorizontal: vw * 4,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  backButton: {
+    marginRight: vw * 4,
+  },
+  backIcon: {
+    width: vw * 6,
+    height: vw * 6,
+    tintColor: COLORS.white,
+  },
+  headerTitle: {
+    fontSize: vh * 2.2,
+    color: COLORS.white,
+    fontWeight: '600',
+  },
+  scrollContainer: {
+    flex: 1,
+    paddingHorizontal: vw * 4,
+  },
+  heroCard: {
+    backgroundColor: '#E3F2FD',
+    borderRadius: vw * 4,
+    padding: vw * 6,
+    alignItems: 'center',
+    marginVertical: vh * 3,
+  },
+  heroIcon: {
+    width: vw * 16,
+    height: vw * 16,
+    backgroundColor: '#1976D2',
+    borderRadius: vw * 8,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: vh * 2,
+  },
+  hospitalIcon: {
+    width: vw * 8,
+    height: vw * 8,
+    tintColor: COLORS.white,
+  },
+  heroTitle: {
+    fontSize: vh * 2.4,
+    color: '#333333',
+    fontWeight: '600',
+    marginBottom: vh * 1,
+    textAlign: 'center',
+  },
+  heroSubtitle: {
+    fontSize: vh * 1.6,
+    color: '#666666',
+    textAlign: 'center',
+    lineHeight: vh * 2.2,
+  },
+  serviceCard: {
+    backgroundColor: COLORS.white,
+    borderRadius: vw * 4,
+    padding: vw * 4,
+    marginBottom: vh * 2,
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 2},
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  serviceHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: vh * 2,
+  },
+  serviceIconContainer: {
+    width: vw * 12,
+    height: vw * 12,
+    backgroundColor: '#E3F2FD',
+    borderRadius: vw * 6,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: vw * 4,
+  },
+  serviceIcon: {
+    width: vw * 6,
+    height: vw * 6,
+    tintColor: '#1976D2',
+  },
+  serviceContent: {
+    flex: 1,
+  },
+  serviceTitle: {
+    fontSize: vh * 1.8,
+    color: '#333333',
+    fontWeight: '600',
+    marginBottom: vh * 0.5,
+  },
+  serviceDescription: {
+    fontSize: vh * 1.4,
+    color: '#666666',
+    lineHeight: vh * 1.8,
+  },
+  primaryButton: {
+    borderRadius: vw * 3,
+    paddingVertical: vh * 1.8,
+    alignItems: 'center',
+    marginVertical: vh * 1,
+    flexDirection: 'row',
+    justifyContent: 'center',
+  },
+  primaryButtonImage: {
+    borderRadius: vw * 3,
+  },
+  buttonIcon: {
+    width: vw * 5,
+    height: vw * 5,
+    tintColor: COLORS.white,
+    marginRight: vw * 2,
+  },
+  primaryButtonText: {
+    fontSize: vh * 1.8,
+    color: COLORS.white,
+    fontWeight: '600',
+  },
+  downloadButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: vh * 1.5,
+    marginTop: vh * 1,
+  },
+  downloadIcon: {
+    width: vw * 4,
+    height: vw * 4,
+    tintColor: '#1976D2',
+    marginRight: vw * 2,
+  },
+  downloadText: {
+    fontSize: vh * 1.6,
+    color: '#1976D2',
+    fontWeight: '600',
+  },
+  sectionTitle: {
+    fontSize: vh * 1.8,
+    color: '#333333',
+    fontWeight: '600',
+    marginTop: vh * 3,
+    marginBottom: vh * 2,
+  },
+  downloadItem: {
+    backgroundColor: COLORS.white,
+    borderRadius: vw * 3,
+    padding: vw * 4,
+    marginBottom: vh * 2,
+    flexDirection: 'row',
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 2},
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  fileIconContainer: {
+    width: vw * 10,
+    height: vw * 10,
+    backgroundColor: '#E3F2FD',
+    borderRadius: vw * 2,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: vw * 3,
+  },
+  fileIcon: {
+    width: vw * 5,
+    height: vw * 5,
+    tintColor: '#1976D2',
+  },
+  downloadContent: {
+    flex: 1,
+  },
+  downloadName: {
+    fontSize: vh * 1.6,
+    color: '#333333',
+    fontWeight: '600',
+    marginBottom: vh * 0.3,
+  },
+  downloadDate: {
+    fontSize: vh * 1.3,
+    color: '#666666',
+  },
+  openIcon: {
+    width: vw * 5,
+    height: vw * 5,
+    tintColor: '#1976D2',
+  },
+});
+
+export default styles;
